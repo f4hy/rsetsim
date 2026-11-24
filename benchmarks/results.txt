@@ -1,0 +1,17 @@
+# reference numbers at 100k from first full run (reference code unchanged):
+# all_pairs 629.24s, build SearchIndex 1.69s, 10k query() 116.98s
+threads: 8, jaccard >= 0.5
+                  task          n |   rsetsim | SetSimilaritySearch | speedup
+-----------------------------------------------------------------------------
+all_pairs (3,561 pairs)     10,000 |    0.046s |               5.75s |    126x
+     build SearchIndex     10,000 |    0.024s |               0.23s |     10x
+     10k query() calls     10,000 |    0.201s |              11.20s |     56x
+     10k query_batch()     10,000 |    0.050s |              11.20s |    224x
+all_pairs (41,170 pairs)    100,000 |    1.127s |           (skipped) | 
+     build SearchIndex    100,000 |    0.216s |           (skipped) | 
+     10k query() calls    100,000 |    1.519s |           (skipped) | 
+     10k query_batch()    100,000 |    0.283s |           (skipped) | 
+all_pairs (1,098,544 pairs)  1,000,000 |  149.557s |           (skipped) | 
+     build SearchIndex  1,000,000 |    2.298s |           (skipped) | 
+     10k query() calls  1,000,000 |   28.432s |           (skipped) | 
+     10k query_batch()  1,000,000 |    7.348s |           (skipped) | 

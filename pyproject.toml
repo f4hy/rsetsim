@@ -1,0 +1,43 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "rsetsim"
+version = "0.1.0"
+description = "Rust-powered exact set similarity search and all-pairs similarity join (Jaccard, cosine, containment) for Python"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["set similarity", "jaccard", "similarity join", "all pairs", "deduplication", "entity resolution", "ppjoin"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/f4hy/rsetsim"
+Repository = "https://github.com/f4hy/rsetsim"
+Issues = "https://github.com/f4hy/rsetsim/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "hypothesis",
+    "SetSimilaritySearch",
+    "ruff==0.15.21",
+]
+
+[tool.maturin]
+module-name = "rsetsim._rsetsim"
+python-source = "python"
+
+[tool.ruff]
+line-length = 100
